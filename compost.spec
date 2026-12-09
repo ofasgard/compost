@@ -9,26 +9,29 @@ x64:
 	# Load our central module.
 	load "bin/compost.x64.o"
 
-	# Load in our chosen binary transformer spec (hardcoded for now).
+	# Load in our chosen binary transformer spec.
 	call "scraps.spec" %COMPOST_TRANSFORMER
 
 	# Merge in LibTCG.
 	mergelib "lib/libtcg/libtcg.x64.zip"
-	
-	# Load in our chosen resolver spec (hardcoded for now).
+
+	# Load in our chosen resolver spec.
 	call "scraps.spec" %COMPOST_RESOLVER
-	
-	# Load in our chosen retriever spec (hardcoded for now).
+
+	# Load in our chosen allocator spec.
+	call "scraps.spec" %COMPOST_ALLOCATOR
+
+	# Load in our chosen retriever spec.
 	call "scraps.spec" %COMPOST_RETRIEVER
-	
-	# Load in our chosen sleepmask spec (hardcoded for now).
+
+	# Load in our chosen sleepmask spec.
 	call "scraps.spec" %COMPOST_SLEEPMASK
-	
-	# Load in our chosen loader spec (hardcoded for now).
+
+	# Load in our chosen loader spec.
 	call "scraps.spec" %COMPOST_LOADER
-	
-	# Load in our chosen invoker spec (hardcoded for now).
+
+	# Load in our chosen invoker spec.
 	call "scraps.spec" %COMPOST_INVOKER
-	
+
 	# Export as PIC.
 	export
