@@ -29,6 +29,13 @@ allocator.virtualalloc.x64:
 	load "bin/allocators/virtualalloc.x64.o"
 	merge
 
+allocator.ntalloc.x64:
+	echo "Allocator: ntalloc"
+
+	# Load our NTDLL allocator and merge it in.
+	load "bin/allocators/ntalloc.x64.o"
+	merge
+
 # Retriever Labels
 
 retriever.linked_raw_dll.x64:
