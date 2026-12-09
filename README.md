@@ -9,7 +9,8 @@ Since the components all follow the same function signature contract, you can fr
 Currently, we implement the following composable "scraps" of tradecraft:
 
 - **Transformer**: Defines which Crystal Palace binary transformations are applied to the implant. For example, `optimize_only` corresponds to "make pic +gofirst +optimize".
-- **Resolver**: Defines how the implant dynamically resolves Windowss APIs. For example, `libtcg_ror13` uses the ROR13 resolution functions bundled with LibTCG.
+- **Resolver**: Defines how the implant dynamically resolves Windows APIs. For example, `libtcg_ror13` uses the ROR13 resolution functions bundled with LibTCG.
+- **Allocator**: Defines how the implant allocates RW and RWX memory. For example, `virtualalloc` simply uses the `VirtualAlloc()` function via the configured resolver.
 - **Retriever**: Defines how the implant retrieves and unpacks the DLL capability. For example, `linked_xor_dll` uses a XOR-obfuscated DLL embedded into the implant with a randomly-generated key.
 - **Sleepmask**: Defines how the implant hooks sleep APIs while reflectively loading the capability, and provides an implementation for obfuscating or deobfuscating it in memory. For example, `libtcg_gpa` uses an embedded PICO to perform sleepmasking and relies on LibTCG to load it into memory.
 - **Loader**: Defines how the implant reflectively loads the DLL capability. For example, `libtcg_reflective` uses the reflective DLL loader implementation bundled with LibTCG.
