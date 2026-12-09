@@ -56,7 +56,7 @@ retriever.linked_xor_dll.x64:
 	# Encrypt and link the payload (with prepended length so you know how much to decrypt).
 	push $DLL
 	mask "xor" $XOR_KEY
-	preplen
+	prepend "length"
 	link "linked_capability"
 
 # Sleepmask Labels
