@@ -1,6 +1,6 @@
 x64:
 	meta "name" "compost"
-	meta "describe" "A composable reflective loader."
+	meta "describe" "A composable reflective loader. For CPL v20261210."
 	meta "license" "GNU GPL v2"
 	meta "author" "Callum Murphy-Hale @ofasgard"
 

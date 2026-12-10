@@ -106,7 +106,7 @@ sleepmask.libtcg_gpa.x64:
 	mergelib "lib/libtcg/libtcg.x64.zip"
 
 	# Export the sleep masking function from the PICO.
-	exportfunc "sleepmask" "__tag_sleepmask"
+	exportfunc "sleepmask"
 
 	# Add the hooks for Sleep() and NtWaitForObject().
 	addhook "KERNEL32$Sleep" "_Sleep"

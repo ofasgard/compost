@@ -7,7 +7,8 @@ WINBASEAPI LPVOID WINAPI KERNEL32$GetProcAddress(HMODULE hModule, LPCSTR lpProcN
 
 typedef void (*SLEEPMASK_PICO)(char *capability, size_t size);
 
-DWORD __tag_sleepmask();
+DWORD __ror13_sleepmask();
+
 char __PICODATA__[0] __attribute__((section("sleep_pico")));
 
 char * find_sleep_pico() {
@@ -36,7 +37,7 @@ void *get_sleep_hook(char *capability, size_t size) {
 	entrypoint(capability, size);
 
 	// Retrieve a pointer to the sleepmask() function from the loaded PICO.
-	void *sleep_hook = (void *) PicoGetExport(pico, pico_code, __tag_sleepmask());
+	void *sleep_hook = (void *) PicoGetExport(pico, pico_code, __ror13_sleepmask());
 
 	return sleep_hook;
 }
