@@ -4,7 +4,11 @@
 
 This is an experiment in collecting composable post-exploitation tradecraft into a single modular implant. The idea is to split out the major functions of a DLL reflective loader, such as decrypting the payload or sleep masking, into separate components. These are mixed in at link-time.
 
-Since the components all follow the same function signature contract, you can freely swap them out just by modifying the `config.spec` file. The result is a composable loader where every aspect of its behaviour is modular and extensible.
+The composable "scraps" of tradecraft are defined in `scraps.spec`. You configure which ones will be used (and what arguments are passed to them) by using the variables defined in `compost.spec`.  To see a list of these configurable labels and their default values, do:
+
+```sh
+$ cpl info compost.spec
+```
 
 Currently, we implement the following composable "scraps" of tradecraft:
 
@@ -20,22 +24,22 @@ Currently, we implement the following composable "scraps" of tradecraft:
 
 ## Composing an Implant
 
-To choose which scraps your implant will use, you must modify the `config.spec` file. For example, to change which transformer the implant uses, look for this line:
-
-```
-setg "%COMPOST_TRANSFORMER" "transformer.optimize_only"
-```
-
-If you replace `transformer.optimize_only` with `transformer.optimize_mutate`, then the alternate transformer will be used when you build the implant. To find the labels that are available for you to use, check `scraps.spec`. When this repo is more stable, I'll add some documentation that lists them all in one place.
-
-When you've configured your implant, build the objects and link the capability with Crystal Palace like so:
+To build the COFF artifacts and compose an implant using the default settings:
 
 ```sh
 $ scripts/build.sh
-$ cpl link compost.spec path/to/test.x64.dll compost.bin @config.spec 
+$ cpl link compost.spec path/to/test.x64.dll compost.bin
 ```
 
-The resulting `compost.bin` file contains your shellcode.
+If you want to choose which scraps your implant will use, you can either modify `compost.spec` directly or you can pass in non-default values from the commandline:
+
+```sh
+$ cpl link compost.spec path/to/test.x64.dll compost.bin "%COMPOST_TRANSFORMER=transformer.optimize_mutate"
+```
+
+In the example above, the `transformer.optimize_mutate` transformer will be used to build and link the implant. The resulting `compost.bin` file contains your shellcode.
+
+To find the full list of labels that are available for you to use, check `scraps.spec`. When this repo is more stable, I'll add some documentation that lists them all in one place.
 
 ## Expanding and Contributing Tradecraft
 
