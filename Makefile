@@ -17,6 +17,7 @@ x64: bin
 	$(CC_64) -DWIN_X64 $(CFLAGS) -c src/compost.c -o bin/compost.x64.o
 
 	$(CC_64) -DWIN_X64 $(CFLAGS) -c src/resolvers/libtcg_ror13.c -o bin/resolvers/libtcg_ror13.x64.o
+	$(CC_64) -DWIN_X64 $(CFLAGS) -c src/resolvers/patched_pointers.c -o bin/resolvers/patched_pointers.x64.o
 
 	$(CC_64) -DWIN_X64 $(CFLAGS) -c src/allocators/virtualalloc.c -o bin/allocators/virtualalloc.x64.o
 	$(CC_64) -DWIN_X64 $(CFLAGS) -c src/allocators/ntalloc.c -o bin/allocators/ntalloc.x64.o

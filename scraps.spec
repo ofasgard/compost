@@ -20,6 +20,26 @@ resolver.libtcg_ror13.x64:
 	# Add ROR13 dynamic function resolution.
 	dfr "resolve" "ror13"
 
+resolver.patched_pointers.x64:
+	echo "Resolver: patched_pointers"
+
+	# Load our DFR resolver
+	load "bin/resolvers/patched_pointers.x64.o"
+	merge
+
+	# Patch in pointers.
+	pack $GMH_PTR "h" %GMH
+	pack $GPA_PTR "h" %GPA
+
+	echo "    Patching GetModuleHandle() @" %GMH
+	patch "GET_MODULE_HANDLE" $GMH_PTR
+
+	echo "    Patching GetProcAddress()  @" %GPA
+	patch "GET_PROC_ADDRESS" $GPA_PTR
+
+	# Add string-based dynamic function resolution.
+	dfr "resolve" "strings"
+
 # Allocator Labels
 
 allocator.virtualalloc.x64:
