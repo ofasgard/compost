@@ -2,7 +2,7 @@ x64:
 	meta "name" "compost"
 	meta "describe" "A composable reflective loader. For CPL v20261210."
 	meta "license" "GNU GPL v2"
-	meta "author" "Callum Murphy-Hale @ofasgard"
+	meta "author" "Callum Murphy-Hale @greebledeviser"
 
 	defval "%COMPOST_TRANSFORMER" "Defines which CPL transformations should be applied." "transformer.optimize_only"
 	defval "%COMPOST_RESOLVER" "Defines how the implant dynamically resolves Windows APIs." "resolver.libtcg_ror13"
